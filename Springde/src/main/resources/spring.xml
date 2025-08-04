@@ -5,8 +5,69 @@
 
     <!-- bean definitions here -->
 
+<!--    <bean id="alien" class="com.unytech.Alien" scope="singleton">-->
 
-    <bean id="alien" class="com.unytech.Alien">
+<!--    </bean>-->
+<!--    <bean id="alien" class="com.unytech.Alien" scope="prototype">-->
+
+<!--    </bean>-->
+<!--***********************************************************************-->
+    <bean id="alien" class="com.unytech.Alien" autowire="byType" >
+        <property name="age" value="22"/>
+<!--        <property name="com" ref="com1"/>-->
+        <property name="com">
+            <bean id="com1" class="com.unytech.Laptop" primary="true" >
+
+            </bean>
+        </property>
+
+
+
+
+        <!--        <property name="com" ref="lap1"/>-->
 
     </bean>
+<!--    <bean id="com1" class="com.unytech.Laptop" primary="true" >-->
+
+<!--    </bean>-->
+
+    <bean id="com2" class="com.unytech.Desktop" lazy-init="true"> <!--no need of id to call the constructor-->
+
+    </bean>
+
+
+
+<!--    the above for normal setter but below for constructor ref-->
+<!--*************************this follow the sequence but when both constructor parametrs are same type*************************************-->
+<!--    <bean id="alien" class="com.unytech.Alien" >-->
+<!--    <constructor-arg value="21"/>-->
+<!--     <constructor-arg ref="lap1"/>-->
+
+<!--    </bean>-->
+<!--**************************this is when don't follow the constructor args sequence***********************************************-->
+<!--   1st type: mentioning the value with index="0/1" even it is working with one index -->
+<!--    <bean id="alien" class="com.unytech.Alien" >-->
+
+<!--        <constructor-arg index="1" ref="lap1"/>-->
+<!--        <constructor-arg index="0" value="21"/>-->
+
+<!--    </bean>-->
+
+<!--   ************************************************************************************ -->
+<!-- ********** 2nd Type: by the name="", here if we mention the name but need to follow the sequence of the constuct args type-->
+<!--    <bean id="alien" class="com.unytech.Alien" >-->
+
+<!--        <constructor-arg name="lap" ref="lap1"/>-->
+<!--        <constructor-arg name="age" value="21"/>-->
+
+<!--&lt;!&ndash; but to workout the non sequence we can use @ConstructorProperties({"age","lap"}) annotation&ndash;&gt;-->
+<!--    </bean>-->
+
+    <!--    <bean id="alien1" class="com.unytech.Alien">-->
+
+<!--    </bean> every time you mention new bean == new object -->
+<!--    <bean id="laptop" class="com.unytech.Laptop">-->
+
+<!--    </bean>-->
+
 </beans>
