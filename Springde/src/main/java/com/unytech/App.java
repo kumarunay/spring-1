@@ -140,7 +140,8 @@ public class App
  *--7) Primary Annotation:
         on top of bean class mention the @Primary
         - note: but if you mention @Qualifier, it will prefer Qualifier over primary wheather you mention
-                                 
+
+         after this we have moved to Springboot Section
  * ---------------------------xml approch---------------------------------------------------
         //ClassPathXmlApplicationContext() use to configure the application using XML file,
         // from Spring container(IOC) the beans will be called it should give object(Objects)
